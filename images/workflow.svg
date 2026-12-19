@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="860" height="220" role="img" aria-label="Visitor Management Workflow: Entry, Pass Generation, and Check-out">
+  <rect width="860" height="220" rx="20" fill="#fbf7f2" stroke="#1c1a1f" stroke-opacity="0.14" stroke-width="2" />
+
+  <!-- Step 1 -->
+  <rect x="28" y="34" width="230" height="152" rx="16" fill="#d1ad6c" fill-opacity="0.28" stroke="#1c1a1f" stroke-opacity="0.16" />
+  <circle cx="64" cy="70" r="18" fill="#1c1a1f" />
+  <text x="64" y="75" text-anchor="middle" fill="#f0e8e0" font-family="monospace" font-size="13" font-weight="700">01</text>
+  <text x="94" y="75" fill="#1c1a1f" font-family="sans-serif" font-size="16" font-weight="800">VISITOR ENTRY</text>
+  <text x="48" y="114" fill="#47424d" font-family="sans-serif" font-size="13">Guest details &amp; host</text>
+  <text x="48" y="134" fill="#47424d" font-family="sans-serif" font-size="13">recorded at reception.</text>
+  <rect x="48" y="150" width="110" height="18" rx="9" fill="#1c1a1f" fill-opacity="0.12" />
+
+  <!-- Arrow 1 -->
+  <path d="M270 110 L302 110" stroke="#1c1a1f" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M295 103 L303 110 L295 117" fill="none" stroke="#1c1a1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Step 2 -->
+  <rect x="315" y="34" width="230" height="152" rx="16" fill="#ab9ac4" fill-opacity="0.28" stroke="#1c1a1f" stroke-opacity="0.16" />
+  <circle cx="351" cy="70" r="18" fill="#1c1a1f" />
+  <text x="351" y="75" text-anchor="middle" fill="#f0e8e0" font-family="monospace" font-size="13" font-weight="700">02</text>
+  <text x="381" y="75" fill="#1c1a1f" font-family="sans-serif" font-size="16" font-weight="800">PASS ISSUED</text>
+  <text x="335" y="114" fill="#47424d" font-family="sans-serif" font-size="13">Unique Pass ID generated</text>
+  <text x="335" y="134" fill="#47424d" font-family="sans-serif" font-size="13">with printable badge.</text>
+  <rect x="335" y="150" width="124" height="18" rx="9" fill="#1c1a1f" fill-opacity="0.12" />
+
+  <!-- Arrow 2 -->
+  <path d="M557 110 L589 110" stroke="#1c1a1f" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M582 103 L590 110 L582 117" fill="none" stroke="#1c1a1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Step 3 -->
+  <rect x="602" y="34" width="230" height="152" rx="16" fill="#94bdb4" fill-opacity="0.32" stroke="#1c1a1f" stroke-opacity="0.16" />
+  <circle cx="638" cy="70" r="18" fill="#1c1a1f" />
+  <text x="638" y="75" text-anchor="middle" fill="#f0e8e0" font-family="monospace" font-size="13" font-weight="700">03</text>
+  <text x="668" y="75" fill="#1c1a1f" font-family="sans-serif" font-size="16" font-weight="800">EXIT &amp; LOGS</text>
+  <text x="622" y="114" fill="#47424d" font-family="sans-serif" font-size="13">One-click check-out &amp;</text>
+  <text x="622" y="134" fill="#47424d" font-family="sans-serif" font-size="13">searchable visit logs.</text>
+  <rect x="622" y="150" width="106" height="18" rx="9" fill="#1c1a1f" fill-opacity="0.12" />
+</svg>

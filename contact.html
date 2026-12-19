@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact — AMI's Visitor Management Service</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Interactive Scroll & Touch Grainient Wallpaper -->
+  <div id="grainientBg" class="grainient-bg grainient-container" aria-hidden="true">
+    <canvas class="grainient-canvas"></canvas>
+  </div>
+
+  <!-- Floating Navigation Header with Smooth Sliding Selector -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.svg" alt="AMI's Logo" />
+      <span>AMI's</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-pill" id="mainNavPill">
+        <li class="nav-pill-indicator" aria-hidden="true"></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="visitor-entry.html">Entry</a></li>
+        <li><a href="logs.html">Logs</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="logs.html" class="chip-status" title="Currently checked-in visitors">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="navActiveCount">0 in</span>
+      </a>
+      <a href="visitor-entry.html" class="chip-cta">Check In</a>
+    </div>
+  </header>
+
+  <!-- OS Desktop Shell: Folders Rail + Floating Browser Window -->
+  <div class="os-desktop">
+    <aside class="desktop-folders" aria-label="Desktop folders">
+      <a href="index.html" class="desktop-folder" aria-label="Open Home">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-1" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-1" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-1)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-1)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Home</span>
+        </a>
+      <a href="visitor-entry.html" class="desktop-folder" aria-label="Open Entry">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-2" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-2" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-2)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-2)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Entry</span>
+        </a>
+      <a href="logs.html" class="desktop-folder" aria-label="Open Logs">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-3" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-3" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-3)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-3)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Logs</span>
+        </a>
+      <a href="about.html" class="desktop-folder" aria-label="Open About">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-4" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-4" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-4)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-4)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">About</span>
+        </a>
+      <a href="contact.html" class="desktop-folder is-active" aria-label="Open Contact">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-5" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-5" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-5)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-5)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Contact</span>
+        </a>
+    </aside>
+
+    <div class="os-window" id="osWindow">
+      <div class="os-window-bar">
+        <div class="os-window-title">
+          <span class="os-mini-folder" aria-hidden="true"></span>
+          <span id="osWindowTitleText">Contact</span>
+        </div>
+        <div class="os-window-controls" aria-label="Window controls">
+          <button type="button" class="os-win-btn" id="winMinimizeBtn" title="Minimize" aria-label="Minimize window">&#8211;</button>
+          <button type="button" class="os-win-btn" id="winMaximizeBtn" title="Expand" aria-label="Expand window">&#9633;</button>
+        </div>
+      </div>
+
+      <div class="os-window-viewport" id="osWindowViewport">
+        <div id="pageContent" class="page-transition-stage">
+  <main class="container">
+    <div class="page-header">
+      <h1 class="disp">Contact Desk</h1>
+      <p>
+        Visiting AB Tower? Reach our reception desk for arrival assistance,
+        visitor pass support, or entry enquiries.
+      </p>
+    </div>
+
+    <aside class="card contact-single" aria-label="AB Tower reception desk details">
+      <h2 class="disp" style="font-size: 1.65rem;">
+        Desk Information
+      </h2>
+      <ul class="contact-info-list">
+        <li>
+          <span class="contact-info-label">Location</span>
+          <span class="contact-info-val">AB Tower</span>
+        </li>
+        <li>
+          <span class="contact-info-label">Desk Hours</span>
+          <span class="contact-info-val">Mon – Sat · 9:00 AM – 5:30 PM</span>
+        </li>
+        <li>
+          <span class="contact-info-label">Email</span>
+          <span class="contact-info-val">reception@ami-services.in</span>
+        </li>
+      </ul>
+      <a href="visitor-entry.html" class="btn-accent-bar">Go to Visitor Entry</a>
+    </aside>
+  </main>
+        </div>
+
+        <!-- Dark Footer + Walking Visitors Crowd -->
+        <footer class="site-footer">
+          <div class="crowd-stage" aria-hidden="true">
+            <canvas id="crowdCanvas"></canvas>
+          </div>
+
+          <div class="container">
+            <div class="footer-top">
+              <div class="footer-brand">
+                <div class="disp">
+                  <span>AMI's Visitor Management Service</span>
+                </div>
+                <p>
+                  Digital visitor registration, printable gate passes, and clear
+                  check-in and check-out logs for AB Tower.
+                </p>
+              </div>
+
+              <div class="footer-links" aria-label="Footer navigation">
+              <a href="index.html">Home</a>
+              <a href="visitor-entry.html">Entry</a>
+              <a href="logs.html">Logs</a>
+              <a href="about.html">About</a>
+              <a href="contact.html" class="active">Contact</a>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <span class="footer-apple-copy">Copyright &copy; 2026 AMI's Visitor Management Service. All rights reserved.</span>
+              <nav class="footer-apple-links" aria-label="Site links">
+            <a href="index.html">Home</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="visitor-entry.html">Entry</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="logs.html">Logs</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="about.html">About</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="contact.html" class="active">Contact</a>
+              </nav>
+              <span class="footer-apple-credit">Abhishek Mishra &amp; Amit Parmar</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/grainient.js"></script>
+  <script src="js/dither.js"></script>
+  <script src="js/crowd.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/entry.js"></script>
+  <script src="js/logs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="AMI's Logo">
+  <circle cx="18" cy="18" r="18" fill="#1c1a1f" />
+  <g fill="none" stroke="#f0e8e0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Refined A emblem with 3-ray top crown -->
+    <path d="M 10.2 26.8 L 18 12.6 L 25.8 26.8" />
+    <path d="M 13.5 20.8 L 22.5 20.8" />
+    <path d="M 18 12.6 L 18 7.4" />
+    <path d="M 14.2 7.8 L 18 10.6 L 21.8 7.8" />
+  </g>
+</svg>

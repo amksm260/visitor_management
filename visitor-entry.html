@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Visitor Entry &amp; Pass — AMI's Visitor Management Service</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Interactive Scroll & Touch Grainient Wallpaper -->
+  <div id="grainientBg" class="grainient-bg grainient-container" aria-hidden="true">
+    <canvas class="grainient-canvas"></canvas>
+  </div>
+
+  <!-- Floating Navigation Header with Smooth Sliding Selector -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.svg" alt="AMI's Logo" />
+      <span>AMI's</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-pill" id="mainNavPill">
+        <li class="nav-pill-indicator" aria-hidden="true"></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="visitor-entry.html" class="active" aria-current="page">Entry</a></li>
+        <li><a href="logs.html">Logs</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="logs.html" class="chip-status" title="Currently checked-in visitors">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="navActiveCount">0 in</span>
+      </a>
+      <a href="visitor-entry.html" class="chip-cta">Check In</a>
+    </div>
+  </header>
+
+  <!-- OS Desktop Shell: Folders Rail + Floating Browser Window -->
+  <div class="os-desktop">
+    <aside class="desktop-folders" aria-label="Desktop folders">
+      <a href="index.html" class="desktop-folder" aria-label="Open Home">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-1" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-1" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-1)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-1)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Home</span>
+        </a>
+      <a href="visitor-entry.html" class="desktop-folder is-active" aria-label="Open Entry">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-2" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-2" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-2)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-2)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Entry</span>
+        </a>
+      <a href="logs.html" class="desktop-folder" aria-label="Open Logs">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-3" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-3" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-3)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-3)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Logs</span>
+        </a>
+      <a href="about.html" class="desktop-folder" aria-label="Open About">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-4" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-4" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-4)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-4)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">About</span>
+        </a>
+      <a href="contact.html" class="desktop-folder" aria-label="Open Contact">
+          <svg class="folder-glyph" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="fBack-5" x1="0" y1="0" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8cc9e8"/>
+                <stop offset="100%" stop-color="#62a8d0"/>
+              </linearGradient>
+              <linearGradient id="fFront-5" x1="0" y1="10" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9ecfc"/>
+                <stop offset="48%" stop-color="#9dd8f5"/>
+                <stop offset="100%" stop-color="#76bfe4"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9C4 6.2 6.2 4 9 4H22.2C23.8 4 25.3 4.8 26.2 6.1L29 10H55C57.8 10 60 12.2 60 15V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V9Z" fill="url(#fBack-5)"/>
+            <rect x="8" y="12" width="48" height="10" rx="2.5" fill="#f7fcff" fill-opacity="0.88"/>
+            <path d="M4 17.5C4 15 6 13 8.5 13H55.5C58 13 60 15 60 17.5V41C60 43.8 57.8 46 55 46H9C6.2 46 4 43.8 4 41V17.5Z" fill="url(#fFront-5)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+          </svg>
+          <span class="folder-label">Contact</span>
+        </a>
+    </aside>
+
+    <div class="os-window" id="osWindow">
+      <div class="os-window-bar">
+        <div class="os-window-title">
+          <span class="os-mini-folder" aria-hidden="true"></span>
+          <span id="osWindowTitleText">Entry</span>
+        </div>
+        <div class="os-window-controls" aria-label="Window controls">
+          <button type="button" class="os-win-btn" id="winMinimizeBtn" title="Minimize" aria-label="Minimize window">&#8211;</button>
+          <button type="button" class="os-win-btn" id="winMaximizeBtn" title="Expand" aria-label="Expand window">&#9633;</button>
+        </div>
+      </div>
+
+      <div class="os-window-viewport" id="osWindowViewport">
+        <div id="pageContent" class="page-transition-stage">
+  <main class="container">
+    <div class="page-header">
+      <h1 class="disp">Visitor Entry<br />&amp; Gate Pass</h1>
+      <p>
+        Enter guest details below to prepare a printable visitor pass for AB Tower.
+      </p>
+    </div>
+
+    <div class="entry-layout">
+      <!-- Left: Visitor Entry Form -->
+      <section class="card entry-form-card" aria-label="Visitor registration form">
+        <h2 class="disp" style="font-size: 1.6rem; margin-bottom: 1rem;">Register Visitor</h2>
+
+        <form id="visitorForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="visitorName">Full Name *</label>
+              <input
+                type="text"
+                id="visitorName"
+                name="visitorName"
+                placeholder="e.g. Abhishek Mishra"
+                required
+              />
+              <span id="errName" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="visitorPhone">Mobile Number *</label>
+              <input
+                type="tel"
+                id="visitorPhone"
+                name="visitorPhone"
+                placeholder="10-digit number"
+                maxlength="14"
+                required
+              />
+              <span id="errPhone" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="visitorEmail">Email Address *</label>
+              <input
+                type="email"
+                id="visitorEmail"
+                name="visitorEmail"
+                placeholder="name@example.com"
+                required
+              />
+              <span id="errEmail" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group full">
+              <label for="visitorHost">Host to Meet *</label>
+              <input
+                type="text"
+                id="visitorHost"
+                name="visitorHost"
+                placeholder="e.g. Mr. Host"
+                required
+              />
+              <span id="errHost" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group full">
+              <label for="visitorPurpose">Purpose of Visit *</label>
+              <select id="visitorPurpose" name="visitorPurpose" required>
+                <option value="">Select purpose...</option>
+                <option value="Official Meeting">Official Meeting</option>
+                <option value="Student / Parent Visit">Student / Parent Visit</option>
+                <option value="Admission Enquiry">Admission Enquiry</option>
+                <option value="Delivery / Courier">Delivery / Courier</option>
+                <option value="Maintenance / Vendor">Maintenance / Vendor</option>
+              </select>
+              <span id="errPurpose" class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-accent-bar">Generate Gate Pass</button>
+            <button type="button" id="resetEntryBtn" class="btn btn-outline">Clear</button>
+          </div>
+
+          <div id="entrySuccessBanner" class="form-banner" role="status"></div>
+        </form>
+      </section>
+
+      <!-- Right: Live Printable Pass Card -->
+      <aside class="pass-wrap" aria-label="Generated visitor pass">
+        <div id="passCard" class="visitor-pass">
+          <div class="pass-header">
+            <div class="pass-slot" aria-hidden="true"></div>
+            <div class="pass-header-row mono">
+              <span>AMI's · VISITOR</span>
+              <span id="passStatusPill" class="pass-badge-pill">PREVIEW</span>
+            </div>
+          </div>
+
+          <div class="pass-body">
+            <div id="passId" class="pass-id">PASS ID · AMI-2026-0000</div>
+            <h3 id="passName" class="disp pass-name">Guest Name</h3>
+
+            <div class="pass-details">
+              <div>
+                <span class="pass-detail-label">Host</span>
+                <span id="passHost" class="pass-detail-value">—</span>
+              </div>
+              <div>
+                <span class="pass-detail-label">Purpose</span>
+                <span id="passPurpose" class="pass-detail-value">—</span>
+              </div>
+              <div>
+                <span class="pass-detail-label">Phone</span>
+                <span id="passPhone" class="pass-detail-value">—</span>
+              </div>
+              <div>
+                <span class="pass-detail-label">Check-In</span>
+                <span id="passTime" class="pass-detail-value">—</span>
+              </div>
+            </div>
+
+            <div class="pass-barcode" aria-label="Visitor verification code">
+              <div class="pass-scan-row">
+                <div id="passQr" class="pass-qr"></div>
+                <div class="pass-scan-meta">
+                  <div class="barcode-bars" aria-hidden="true"></div>
+                  <span class="mono" style="font-size: 0.66rem; color: var(--muted);">
+                    AB TOWER · SCAN AT SECURITY DESK ON EXIT
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pass-actions">
+          <button id="printPassBtn" type="button" class="btn btn-dark">
+            Print Pass
+          </button>
+          <a href="logs.html" class="btn btn-outline">View in Logs</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+        </div>
+
+        <!-- Dark Footer + Walking Visitors Crowd -->
+        <footer class="site-footer">
+          <div class="crowd-stage" aria-hidden="true">
+            <canvas id="crowdCanvas"></canvas>
+          </div>
+
+          <div class="container">
+            <div class="footer-top">
+              <div class="footer-brand">
+                <div class="disp">
+                  <span>AMI's Visitor Management Service</span>
+                </div>
+                <p>
+                  Digital visitor registration, printable gate passes, and clear
+                  check-in and check-out logs for AB Tower.
+                </p>
+              </div>
+
+              <div class="footer-links" aria-label="Footer navigation">
+              <a href="index.html">Home</a>
+              <a href="visitor-entry.html" class="active">Entry</a>
+              <a href="logs.html">Logs</a>
+              <a href="about.html">About</a>
+              <a href="contact.html">Contact</a>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <span class="footer-apple-copy">Copyright &copy; 2026 AMI's Visitor Management Service. All rights reserved.</span>
+              <nav class="footer-apple-links" aria-label="Site links">
+            <a href="index.html">Home</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="visitor-entry.html" class="active">Entry</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="logs.html">Logs</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="about.html">About</a>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <a href="contact.html">Contact</a>
+              </nav>
+              <span class="footer-apple-credit">Abhishek Mishra &amp; Amit Parmar</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/grainient.js"></script>
+  <script src="js/dither.js"></script>
+  <script src="js/crowd.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/entry.js"></script>
+  <script src="js/logs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
